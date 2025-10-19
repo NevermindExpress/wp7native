@@ -1,0 +1,26 @@
+HKCR
+{
+	WP7Native.Native.1 = s 'Native Class'
+	{
+		CLSID = s '{E8D9C804-862E-4F60-9C67-68480540AC3E}'
+	}
+	WP7Native.Native = s 'Native Class'
+	{
+		CLSID = s '{E8D9C804-862E-4F60-9C67-68480540AC3E}'
+		CurVer = s 'WP7Native.Native.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {E8D9C804-862E-4F60-9C67-68480540AC3E} = s 'Native Class'
+		{
+			ProgID = s 'WP7Native.Native.1'
+			VersionIndependentProgID = s 'WP7Native.Native'
+			ForceRemove 'Programmable'
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Free'
+			}
+			'TypeLib' = s '{A62FD4E1-5A3B-4A9C-AA8E-E1BB1A12DFB9}'
+		}
+	}
+}

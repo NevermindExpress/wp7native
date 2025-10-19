@@ -1,0 +1,40 @@
+// WP7Native.idl : IDL source for WP7Native
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (WP7Native.tlb) and marshalling code.
+
+import "oaidl.idl";
+import "ocidl.idl";
+
+[
+	object,
+	uuid(3A4D52D9-E360-4B8A-BB70-5A60D4A1470F),
+	dual,
+	nonextensible,
+	helpstring("INative Interface"),
+	pointer_default(unique)
+]
+interface INative : IUnknown {
+	HRESULT TestMethod1();
+	HRESULT TestMethod2(BSTR InputString, BSTR* OutputString);
+};
+[
+	uuid(A62FD4E1-5A3B-4A9C-AA8E-E1BB1A12DFB9),
+	version(1.0),
+	helpstring("WP7Native 1.0 Type Library")
+]
+library WP7NativeLib
+{
+	importlib("stdole2.tlb");
+	interface IDocHostUIHandlerDispatch;
+	interface IAxWinAmbientDispatchEx;
+	[
+		uuid(E8D9C804-862E-4F60-9C67-68480540AC3E),
+		helpstring("Native Class")
+	]
+	coclass Native
+	{
+		[default] interface INative;
+	};
+};
